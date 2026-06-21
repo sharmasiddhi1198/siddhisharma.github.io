@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BriefAI — Complete Wireframe Prototype | BITSOM Capstone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1F3864;
+    --blue: #2E75B6;
+    --blue-light: #dbeafe;
+    --blue-text: #1e4e8c;
+    --red: #C00000;
+    --red-light: #fee2e2;
+    --red-text: #991b1b;
+    --green: #1D9E75;
+    --green-light: #d1fae5;
+    --green-text: #065f46;
+    --amber: #BA7517;
+    --amber-light: #fef3c7;
+    --amber-text: #92400e;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --white: #ffffff;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--gray-900);
+    background: var(--gray-100);
+    line-height: 1.5;
+  }
+
+  /* ── LAYOUT ── */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 48px 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .app-topbar {
+    grid-column: 1 / -1;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .app-logo i { font-size: 20px; }
+  .app-logo-sub { font-size: 11px; font-weight: 400; opacity: 0.5; margin-left: 4px; }
+  .topbar-spacer { flex: 1; }
+  .topbar-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+  }
+  .topbar-screen-counter {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── SIDENAV ── */
+  .sidenav {
+    background: var(--white);
+    border-right: 1px solid var(--gray-200);
+    overflow-y: auto;
+    padding: 12px 8px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-section {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 10px 10px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--gray-500);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: all 0.12s;
+    font-family: inherit;
+    position: relative;
+  }
+  .nav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+  .nav-item.active {
+    background: #eff6ff;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    background: var(--navy);
+    border-radius: 0 3px 3px 0;
+  }
+  .nav-item i { font-size: 16px; flex-shrink: 0; }
+  .nav-badge {
+    margin-left: auto;
+    background: var(--red-light);
+    color: var(--red-text);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .nav-divider { height: 1px; background: var(--gray-100); margin: 8px 10px; }
+  .nav-user {
+    margin-top: auto;
+    padding: 10px;
+    border-top: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .nav-user-info { flex: 1; min-width: 0; }
+  .nav-user-name { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-user-role { font-size: 10px; color: var(--gray-400); }
+
+  /* ── MAIN CONTENT ── */
+  .main-content {
+    overflow-y: auto;
+    background: var(--gray-50);
+  }
+  .screen { display: none; padding: 24px; }
+  .screen.active { display: block; }
+
+  /* ── COMPONENTS ── */
+  .avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    color: var(--blue-text);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .avatar-md { width: 36px; height: 36px; font-size: 13px; }
+  .avatar-lg { width: 44px; height: 44px; font-size: 15px; }
+
+  .page-header { margin-bottom: 20px; }
+  .page-title { font-size: 18px; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; }
+  .page-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .page-header-row { display: flex; align-items: flex-start; justify-content: space-between; }
+  .page-actions { display: flex; gap: 8px; align-items: center; }
+
+  .screen-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-sm {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .section-hd {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  /* Metric cards */
+  .metric-val { font-size: 24px; font-weight: 600; color: var(--gray-900); margin-top: 4px; letter-spacing: -0.02em; }
+  .metric-lbl { font-size: 11px; color: var(--gray-500); }
+  .metric-delta { font-size: 11px; margin-top: 3px; }
+  .delta-up { color: var(--green-text); }
+  .delta-warn { color: var(--amber-text); }
+  .delta-red { color: var(--red-text); }
+
+  /* Grids */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+
+  /* Pills / badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-blue { background: var(--blue-light); color: var(--blue-text); }
+  .pill-green { background: var(--green-light); color: var(--green-text); }
+  .pill-warn { background: var(--amber-light); color: var(--amber-text); }
+  .pill-red { background: var(--red-light); color: var(--red-text); }
+  .pill-gray { background: var(--gray-100); color: var(--gray-500); }
+  .pill-navy { background: var(--navy); color: #fff; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-300);
+    background: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--gray-700);
+    font-family: inherit;
+    transition: all 0.12s;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--gray-50); border-color: var(--gray-400); }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-primary:hover { background: #2a4a7f; border-color: #2a4a7f; }
+  .btn-sm { padding: 4px 10px; font-size: 11px; }
+  .btn-danger { background: var(--red-light); color: var(--red-text); border-color: #fca5a5; }
+  .btn-success { background: var(--green-light); color: var(--green-text); border-color: #6ee7b7; }
+  .btn-icon { padding: 7px; }
+
+  /* Rows / list items */
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .list-row:hover { background: var(--gray-50); border-color: var(--gray-300); }
+  .list-row:last-child { margin-bottom: 0; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-size: 13px; font-weight: 500; }
+  .row-sub { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+  /* Status dots */
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--amber); }
+  .dot-red { background: var(--red); }
+  .dot-blue { background: var(--blue); }
+  .dot-gray { background: var(--gray-300); }
+
+  /* Insight rows */
+  .ins-row {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .ins-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ins-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .ic-b { background: var(--blue-light); color: var(--blue-text); }
+  .ic-g { background: var(--green-light); color: var(--green-text); }
+  .ic-w { background: var(--amber-light); color: var(--amber-text); }
+  .ic-r { background: var(--red-light); color: var(--red-text); }
+  .ic-gr { background: var(--gray-100); color: var(--gray-500); }
+  .ins-content { flex: 1; }
+  .ins-title { font-size: 12px; font-weight: 600; }
+  .ins-body { font-size: 11px; color: var(--gray-500); line-height: 1.5; margin-top: 2px; }
+  .ins-src { font-size: 10px; color: var(--gray-400); margin-top: 3px; font-family: 'DM Mono', monospace; }
+
+  /* CRM fields */
+  .cf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 12px;
+  }
+  .cf:last-child { border-bottom: none; }
+  .cf-k { color: var(--gray-500); }
+  .cf-v { font-weight: 500; }
+
+  /* Progress bars */
+  .pb { height: 5px; background: var(--gray-100); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .pf { height: 100%; border-radius: 4px; }
+
+  /* Talking points */
+  .tp {
+    padding: 10px 14px;
+    border-left: 3px solid var(--blue);
+    background: var(--gray-50);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--gray-700);
+  }
+
+  /* Brief header */
+  .brief-hdr {
+    background: var(--navy);
+    border-radius: var(--radius-xl);
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .brief-co { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .brief-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    opacity: 0.65;
+    margin-top: 6px;
+  }
+  .brief-meta span { display: flex; align-items: center; gap: 4px; }
+  .brief-stamp { font-size: 10px; opacity: 0.4; margin-top: 10px; font-family: 'DM Mono', monospace; }
+
+  /* Notifications */
+  .notif {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    margin-bottom: 8px;
+    transition: all 0.12s;
+  }
+  .notif:hover { border-color: var(--gray-300); }
+  .notif.unread { border-left: 3px solid var(--blue); background: #fafcff; }
+  .notif-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .notif-content { flex: 1; }
+  .notif-title { font-size: 13px; font-weight: 600; }
+  .notif-body { font-size: 11px; color: var(--gray-500); line-height: 1.5; margin-top: 3px; }
+  .notif-time { font-size: 10px; color: var(--gray-400); white-space: nowrap; font-family: 'DM Mono', monospace; }
+
+  /* Integration cards */
+  .int-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    margin-bottom: 8px;
+  }
+  .int-logo {
+    width: 38px; height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .int-info { flex: 1; }
+  .int-name { font-size: 13px; font-weight: 600; }
+  .int-desc { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+
+  /* Forms */
+  .form-group { margin-bottom: 12px; }
+  .form-label { font-size: 12px; font-weight: 500; color: var(--gray-600, #4b5563); margin-bottom: 5px; display: block; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--gray-900);
+    font-size: 12px;
+    font-family: inherit;
+    transition: border-color 0.12s;
+  }
+  input[type=text]:focus, input[type=email]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.1);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input[type=checkbox] { cursor: pointer; }
+
+  /* Onboarding steps */
+  .step-bar { display: flex; align-items: center; margin-bottom: 24px; position: relative; }
+  .step-item { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--gray-200);
+    z-index: 0;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    border: 2px solid var(--gray-300);
+    background: var(--white);
+    color: var(--gray-400);
+    z-index: 1;
+    position: relative;
+  }
+  .step-circle.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .step-circle.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .step-label { font-size: 11px; color: var(--gray-400); margin-top: 5px; text-align: center; }
+  .step-label.active { color: var(--navy); font-weight: 500; }
+
+  /* Hero / landing */
+  .hero {
+    background: var(--navy);
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    margin-bottom: 18px;
+    color: #fff;
+    text-align: center;
+  }
+  .hero-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.5; margin-bottom: 10px; }
+  .hero-title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .hero-sub { font-size: 13px; opacity: 0.65; max-width: 440px; margin: 0 auto 20px; line-height: 1.6; }
+  .hero-cta { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .hero-input-group {
+    display: flex;
+    gap: 8px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius-md);
+    padding: 4px;
+  }
+  .hero-input-group input {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+  .hero-input-group input::placeholder { color: rgba(255,255,255,0.4); }
+
+  /* PLG box */
+  .plg-box {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .plg-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-text);
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .growth-loop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  /* Trial banner */
+  .trial-banner {
+    background: var(--amber-light);
+    border: 1px solid #fcd34d;
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--amber-text);
+  }
+
+  /* Feature cards */
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .feature-icon { font-size: 26px; color: var(--blue); margin-bottom: 8px; }
+  .feature-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .feature-desc { font-size: 11px; color: var(--gray-500); line-height: 1.5; }
+
+  /* Pricing */
+  .plan-wrap { display: flex; gap: 12px; margin-bottom: 14px; }
+  .plan-card {
+    flex: 1;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .plan-card.featured { border: 2px solid var(--blue); }
+  .plan-popular {
+    background: var(--blue-light);
+    color: var(--blue-text);
+    font-size: 10px; font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .plan-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .plan-price { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+  .plan-per { font-size: 11px; color: var(--gray-500); font-weight: 400; }
+  .plan-divider { height: 1px; background: var(--gray-100); margin: 12px 0; }
+  .plan-feature {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--gray-600, #4b5563);
+    padding: 4px 0;
+  }
+  .plan-feature i { font-size: 14px; color: var(--green); }
+  .plan-feature.disabled i { color: var(--gray-300); }
+  .plan-feature.disabled span { color: var(--gray-400); }
+
+  /* RATER */
+  .rater-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .rater-row:last-child { border-bottom: none; }
+  .rater-dim { width: 100px; font-size: 12px; font-weight: 600; flex-shrink: 0; color: var(--gray-700); }
+  .rater-body { flex: 1; font-size: 11px; color: var(--gray-500); line-height: 1.5; }
+  .rater-stars { display: flex; gap: 2px; margin-top: 4px; }
+  .star { color: #f59e0b; font-size: 14px; }
+  .star-empty { color: var(--gray-200); font-size: 14px; }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--gray-100); margin: 12px 0; }
+
+  /* Print-friendly margin note */
+  .proto-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-400);
+    padding: 8px;
+    border-top: 1px solid var(--gray-100);
+    font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <div class="app-topbar">
+    <div class="app-logo">
+      <i class="ti ti-bolt"></i>
+      BriefAI
+      <span class="app-logo-sub">by SalesOS — Know Before You Go</span>
+    </div>
+    <div class="topbar-spacer"></div>
+    <span class="topbar-screen-counter" id="screen-counter">Screen 1 / 14</span>
+    <span class="topbar-badge">3 briefs ready</span>
+    <div class="topbar-user">
+      <div class="avatar">AM</div>
+      Arjun Mehta
+    </div>
+  </div>
+
+  <!-- SIDE NAV -->
+  <nav class="sidenav">
+    <div class="nav-section">Discover</div>
+    <button class="nav-item active" id="nav-0" onclick="show(0)"><i class="ti ti-home"></i> Home / Landing</button>
+    <button class="nav-item" id="nav-1" onclick="show(1)"><i class="ti ti-user-plus"></i> Onboarding</button>
+
+    <div class="nav-section">Rep workspace</div>
+    <button class="nav-item" id="nav-2" onclick="show(2)"><i class="ti ti-layout-dashboard"></i> Dashboard</button>
+    <button class="nav-item" id="nav-3" onclick="show(3)"><i class="ti ti-file-text"></i> Pre-meeting brief</button>
+    <button class="nav-item" id="nav-4" onclick="show(4)"><i class="ti ti-antenna"></i> Insight feed</button>
+    <button class="nav-item" id="nav-5" onclick="show(5)"><i class="ti ti-message-dots"></i> Talking points</button>
+    <button class="nav-item" id="nav-6" onclick="show(6)"><i class="ti ti-database"></i> CRM auto-sync</button>
+
+    <div class="nav-section">Intelligence</div>
+    <button class="nav-item" id="nav-7" onclick="show(7)"><i class="ti ti-chart-dots"></i> Pipeline view</button>
+    <button class="nav-item" id="nav-8" onclick="show(8)"><i class="ti ti-trophy"></i> Win/loss insights</button>
+
+    <div class="nav-section">Management</div>
+    <button class="nav-item" id="nav-9" onclick="show(9)"><i class="ti ti-chart-bar"></i> Manager dashboard</button>
+    <button class="nav-item" id="nav-10" onclick="show(10)"><i class="ti ti-bell"></i> Notifications <span class="nav-badge">4</span></button>
+
+    <div class="nav-section">Account</div>
+    <button class="nav-item" id="nav-11" onclick="show(11)"><i class="ti ti-settings"></i> Settings &amp; integrations</button>
+    <button class="nav-item" id="nav-12" onclick="show(12)"><i class="ti ti-headset"></i> Customer support</button>
+    <button class="nav-item" id="nav-13" onclick="show(13)"><i class="ti ti-credit-card"></i> Billing &amp; renewal</button>
+
+    <div class="nav-divider"></div>
+    <div class="nav-user">
+      <div class="avatar">AM</div>
+      <div class="nav-user-info">
+        <div class="nav-user-name">Arjun Mehta</div>
+        <div class="nav-user-role">Sr. Account Executive · Pro</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S0: LANDING / PLG                       -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen active" id="s0">
+      <div class="screen-label"><i class="ti ti-home"></i> Screen 1 / 14 — Landing &amp; PLG growth loop</div>
+
+      <div class="hero">
+        <div class="hero-eyebrow">B2B Sales Intelligence Platform</div>
+        <div class="hero-title"><i class="ti ti-bolt"></i> BriefAI — Know Before You Go</div>
+        <div class="hero-sub">Auto-generate a complete pre-meeting brief 30 minutes before every B2B sales call. No manual research. No missed insights. Zero effort.</div>
+        <div class="hero-input-group">
+          <input type="text" placeholder="Enter any company name — get 1 free brief...">
+          <button class="btn btn-primary" onclick="show(1)">Generate free brief ↗</button>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="show(1)"><i class="ti ti-rocket"></i> Start 14-day free trial</button>
+          <button class="btn" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff"><i class="ti ti-player-play"></i> Watch 2-min demo</button>
+          <button class="btn" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff"><i class="ti ti-calculator"></i> ROI calculator</button>
+        </div>
+      </div>
+
+      <div class="plg-box">
+        <!-- <div class="plg-tag">The right insight. The right account. The right moment</div> -->
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px">The right insight. The right account. The right moment</div>
+        <div style="font-size:12px;color:var(--gray-500);line-height:1.6;margin-bottom:10px">
+          BriefAI combines CRM data, news, financial signals, and market intelligence into personalized briefs that help sales teams win more deals. Stop spending hours switching between LinkedIn, CRM dashboards, news articles, and company reports. BriefAI automatically gathers, prioritizes, and summarizes the information that matters most—delivering actionable insights, key talking points, and opportunity signals directly before every meeting.
+		  Prepare in minutes. Engage with confidence. Close with context.
+        </div>
+        <!-- <div style="display:flex;gap:14px;font-size:11px;color:var(--gray-500)"> -->
+          <!-- <span><i class="ti ti-check" style="color:var(--green)"></i> Free brief → shareable read-only link</span> -->
+          <!-- <span><i class="ti ti-check" style="color:var(--green)"></i> "Get your own brief free" CTA on share page</span> -->
+          <!-- <span><i class="ti ti-check" style="color:var(--green)"></i> Reverse trial: 1 feature locks/day from Day 10</span> -->
+          <!-- <span><i class="ti ti-check" style="color:var(--green)"></i> "Prepared with BriefAI" watermark on exports</span> -->
+        <!-- </div> -->
+        <!-- <div class="growth-loop"> -->
+          <!-- <span class="pill pill-blue">Free brief</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-blue">Shared internally</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-blue">Team interest</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-green">Pilot (3–5 users)</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-green">Paying customer</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-green">Case study</span> -->
+          <!-- <i class="ti ti-arrow-right" style="color:var(--gray-400)"></i> -->
+          <!-- <span class="pill pill-blue">More free briefs</span> -->
+        <!-- </div> -->
+      </div>
+
+      <div class="grid3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-clock"></i></div>
+          <div class="feature-title">Save 45–60 min per meeting</div>
+          <div class="feature-desc">AI auto-curates CRM data, news, LinkedIn signals &amp; financials into a 2-minute brief</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-brain"></i></div>
+          <div class="feature-title">Context-aware insights</div>
+          <div class="feature-desc">Insights aligned to deal stage, stakeholder role, industry &amp; your sales objectives</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="ti ti-plug"></i></div>
+          <div class="feature-title">Works inside your CRM</div>
+          <div class="feature-desc">Seamless Salesforce, HubSpot, Outlook, Slack &amp; calendar integration — zero new workflow</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Why BriefAI is a right fit for you?</div>
+        <div style="font-size:13px;line-height:1.7;color:var(--gray-700);background:var(--gray-50);border-radius:var(--radius-md);padding:14px;border-left:4px solid var(--blue)">
+          For <strong>B2B enterprise sales representatives</strong> who want to <strong>improve sales conversations, reduce pre-meeting prep time and increase deal conversion rates</strong>,
+          BriefAI is an <strong>AI-powered sales intelligence platform</strong> that helps them get clients' latest financial signals, current strategic priorities, stakeholder mindset and pain areas
+          by <strong>automatically curating real-time, relevant insights</strong> and combining CRM and external data before every meeting —
+          unlike manual research across scattered sources, we provide a <strong>single unified view</strong> of enterprise customer data.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Target customer segments</div>
+        <div class="grid2" style="margin:0">
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--gray-700)">Primary (Tier 1)</div>
+            <div class="list-row" style="cursor:default"><div class="dot dot-blue"></div><div class="row-main"><div class="row-title">IT &amp; SaaS sales teams (100–1,000 headcount)</div><div class="row-sub">~2,000 companies in India · Highest CRM adoption</div></div><span class="pill pill-blue">Primary</span></div>
+            <div class="list-row" style="cursor:default"><div class="dot dot-blue"></div><div class="row-main"><div class="row-title">Manufacturing sector key account managers</div><div class="row-sub">~1,500 companies · Long sales cycles, max research pain</div></div><span class="pill pill-blue">Primary</span></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--gray-700)">Secondary &amp; Tertiary</div>
+            <div class="list-row" style="cursor:default"><div class="dot dot-amber"></div><div class="row-main"><div class="row-title">Consulting &amp; Professional Services</div><div class="row-sub">~800 companies · Relationship-driven selling</div></div><span class="pill pill-warn">Tier 2</span></div>
+            <div class="list-row" style="cursor:default"><div class="dot dot-gray"></div><div class="row-main"><div class="row-title">Automotive enterprise sales</div><div class="row-sub">~300 companies · Expand post PMF</div></div><span class="pill pill-gray">Tier 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S1: ONBOARDING                          -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s1">
+      <div class="screen-label"><i class="ti ti-user-plus"></i> Screen 2 / 14 — Onboarding wizard (Design partner program)</div>
+
+      <div class="page-header-row">
+        <div class="page-header">
+          <div class="page-title">Welcome to BriefAI</div>
+          <div class="page-sub">Set up your workspace in under 5 minutes · Design partner onboarding within 2 weeks</div>
+        </div>
+        <span class="pill pill-blue">Step 2 of 4</span>
+      </div>
+
+      <div class="step-bar">
+        <div class="step-item"><div class="step-circle done"><i class="ti ti-check"></i></div><div class="step-label done">Account</div></div>
+        <div class="step-item"><div class="step-circle active">2</div><div class="step-label active">Connect CRM</div></div>
+        <div class="step-item"><div class="step-circle">3</div><div class="step-label">Calendar setup</div></div>
+        <div class="step-item"><div class="step-circle">4</div><div class="step-label">Team &amp; pilot</div></div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <div class="section-hd">Connect your CRM &amp; tools</div>
+            <div class="int-card">
+              <div class="int-logo ic-b">SF</div>
+              <div class="int-info"><div class="int-name">Salesforce</div><div class="int-desc">Deal stage, contact history, open tasks &amp; pipeline</div></div>
+              <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+            <div class="int-card">
+              <div class="int-logo" style="background:var(--amber-light);color:var(--amber-text)">HS</div>
+              <div class="int-info"><div class="int-name">HubSpot</div><div class="int-desc">Contacts, deals &amp; meeting history sync</div></div>
+              <button class="btn btn-sm">Connect</button>
+            </div>
+            <div class="int-card">
+              <div class="int-logo ic-gr"><i class="ti ti-calendar"></i></div>
+              <div class="int-info"><div class="int-name">Google / Outlook Calendar</div><div class="int-desc">Auto-detects upcoming meetings to trigger briefs</div></div>
+              <button class="btn btn-sm">Connect</button>
+            </div>
+            <div class="int-card">
+              <div class="int-logo ic-g"><i class="ti ti-message"></i></div>
+              <div class="int-info"><div class="int-name">Slack</div><div class="int-desc">Receive briefs as Slack DMs before every meeting</div></div>
+              <button class="btn btn-sm">Connect</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="section-hd">Pilot team setup (3–5 users)</div>
+            <div style="font-size:12px;color:var(--gray-500);margin-bottom:12px;line-height:1.5">Start with a pilot team. Expand to full sales org after demonstrating ROI. First AI briefing generated within Day 1.</div>
+            <div class="form-group">
+              <label class="form-label">Invite teammates (email)</label>
+              <input type="email" placeholder="rep@company.com, manager@company.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Industry vertical</label>
+              <select>
+                <option>IT &amp; SaaS</option>
+                <option>Manufacturing</option>
+                <option>Consulting &amp; Professional Services</option>
+                <option>Automotive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CRM in use</label>
+              <select>
+                <option>Salesforce</option>
+                <option>HubSpot</option>
+                <option>Both</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Team size</label>
+              <select>
+                <option>3–5 users (pilot)</option>
+                <option>6–25 users (team)</option>
+                <option>26–100 users (department)</option>
+                <option>100+ users (enterprise)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-hd">Onboarding SLA commitment</div>
+            <div class="cf"><span class="cf-k">Onboarding timeline</span><span class="cf-v">Within 2 weeks</span></div>
+            <div class="cf"><span class="cf-k">First AI brief</span><span class="cf-v">Within Day 1</span></div>
+            <div class="cf"><span class="cf-k">Time savings demonstrated</span><span class="cf-v">Within Month 1</span></div>
+            <div class="cf"><span class="cf-k">Dedicated CSM assigned</span><span class="pill pill-green">Included</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="show(2)">Continue to calendar setup ↗</button>
+        <button class="btn">Skip for now</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S2: DASHBOARD                           -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s2">
+      <div class="screen-label"><i class="ti ti-layout-dashboard"></i> Screen 3 / 14 — Sales rep dashboard</div>
+
+      <div class="trial-banner">
+        <span><i class="ti ti-clock"></i> <strong>Reverse trial — Day 10 of 14.</strong> Advanced analytics will lock in 4 days. Upgrade to keep full access (loss aversion mechanic — Phase 4B).</span>
+        <button class="btn btn-sm" style="background:var(--amber-light);border-color:#fcd34d;color:var(--amber-text)" onclick="show(13)">Upgrade now</button>
+      </div>
+
+      <div class="page-header-row">
+        <div class="page-header">
+          <div class="page-title">Good morning, Arjun <span style="font-size:16px">👋</span></div>
+          <div class="page-sub">Friday, 6 Jun 2026 · 4 meetings today · 3 briefs ready</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-sm"><i class="ti ti-search"></i></button>
+          <button class="btn btn-sm" onclick="show(10)"><i class="ti ti-bell"></i> <span class="nav-badge" style="position:static;margin-left:2px">4</span></button>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="card-sm"><div class="metric-lbl">Briefs ready today</div><div class="metric-val">3</div><div class="metric-delta delta-up">↑ 1 generating</div></div>
+        <div class="card-sm"><div class="metric-lbl">Avg prep time</div><div class="metric-val">4 min</div><div class="metric-delta delta-up">↓ 51 min saved</div></div>
+        <div class="card-sm"><div class="metric-lbl">Brief adoption rate</div><div class="metric-val">87%</div><div class="metric-delta delta-up">↑ 5% this week</div></div>
+        <div class="card-sm"><div class="metric-lbl">Open deals</div><div class="metric-val">6</div><div class="metric-delta delta-warn">2 stale alerts</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-hd">Today's meetings</div>
+          <div class="list-row" onclick="show(3)">
+            <div class="dot dot-green"></div>
+            <div class="row-main"><div class="row-title">Tata Consultancy Services</div><div class="row-sub">10:00 AM · Deal review · Arjun R., VP Procurement</div></div>
+            <span class="pill pill-green">Brief ready</span>
+          </div>
+          <div class="list-row">
+            <div class="dot dot-amber"></div>
+            <div class="row-main"><div class="row-title">Infosys Ltd.</div><div class="row-sub">12:30 PM · Discovery call · Priya K., Head of Sales Ops</div></div>
+            <span class="pill pill-warn">Generating…</span>
+          </div>
+          <div class="list-row">
+            <div class="dot dot-blue"></div>
+            <div class="row-main"><div class="row-title">Mahindra &amp; Mahindra</div><div class="row-sub">3:00 PM · Renewal · Vikram S., CRO</div></div>
+            <span class="pill pill-blue">Brief ready</span>
+          </div>
+          <div class="list-row">
+            <div class="dot dot-gray"></div>
+            <div class="row-main"><div class="row-title">Wipro Technologies</div><div class="row-sub">5:00 PM · Intro call · Sanjay M., Sales Lead</div></div>
+            <span class="pill pill-gray">Scheduled</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-hd">Live alerts (auto-added to briefs)</div>
+          <div class="ins-row">
+            <div class="ins-icon ic-r"><i class="ti ti-trending-up"></i></div>
+            <div class="ins-content"><div class="ins-title">TCS Q4 earnings beat — 11.3% YoY growth</div><div class="ins-body">Positive buying climate. Anchor ROI conversation on cost efficiency.</div><div class="ins-src">Economic Times · 2h ago · Added to 10:00 AM brief</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-w"><i class="ti ti-user-check"></i></div>
+            <div class="ins-content"><div class="ins-title">Infosys — new Head of Sales Ops appointed</div><div class="ins-body">Priya Kulkarni joins from Accenture. First meeting — build rapport early.</div><div class="ins-src">LinkedIn · 1d ago · Added to 12:30 PM brief</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-g"><i class="ti ti-building"></i></div>
+            <div class="ins-content"><div class="ins-title">Mahindra EV expansion — 3 new plants confirmed</div><div class="ins-body">Strong upsell signal. Pitch enterprise plan with analytics tier in renewal.</div><div class="ins-src">Business Standard · 3d ago · Added to 3:00 PM brief</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S3: PRE-MEETING BRIEF                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s3">
+      <div class="screen-label"><i class="ti ti-file-text"></i> Screen 4 / 14 — Pre-meeting brief (MVP core feature)</div>
+
+      <div class="page-header-row">
+        <div class="page-actions" style="margin-bottom:12px">
+          <button class="btn btn-sm" onclick="show(2)"><i class="ti ti-arrow-left"></i> Back</button>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-sm"><i class="ti ti-share"></i> Share brief</button>
+          <button class="btn btn-sm btn-primary"><i class="ti ti-thumb-up"></i> Rate insight quality</button>
+        </div>
+      </div>
+
+      <div class="brief-hdr">
+        <div class="brief-co">Tata Consultancy Services</div>
+        <div class="brief-meta">
+          <span><i class="ti ti-clock"></i> Today 10:00 AM</span>
+          <span><i class="ti ti-user"></i> Arjun Rajan, VP Procurement</span>
+          <span><i class="ti ti-tag"></i> Stage 3 — Proposal sent</span>
+          <span><i class="ti ti-cash"></i> ₹48L deal value</span>
+          <span><i class="ti ti-percentage"></i> 72% win probability</span>
+        </div>
+        <div class="brief-stamp">Generated 9:30 AM · Sources: Salesforce CRM, Economic Times, NSE filings, LinkedIn · AI confidence: High · Delivered via Slack + Email</div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <div class="section-hd">Company snapshot</div>
+            <div class="cf"><span class="cf-k">Industry</span><span class="cf-v">IT Services &amp; Consulting</span></div>
+            <div class="cf"><span class="cf-k">HQ</span><span class="cf-v">Mumbai, India</span></div>
+            <div class="cf"><span class="cf-k">Revenue FY25</span><span class="cf-v">₹2.41 lakh Cr</span></div>
+            <div class="cf"><span class="cf-k">Employees</span><span class="cf-v">6,14,000+</span></div>
+            <div class="cf"><span class="cf-k">Stock trend (30d)</span><span class="cf-v" style="color:var(--green-text)">↑ 3.2%</span></div>
+            <div class="cf"><span class="cf-k">Recent earnings</span><span class="cf-v" style="color:var(--green-text)">Beat by 11.3% YoY</span></div>
+          </div>
+          <div class="card">
+            <div class="section-hd">CRM context (Salesforce live sync)</div>
+            <div class="cf"><span class="cf-k">Deal stage</span><span class="pill pill-blue">Proposal sent</span></div>
+            <div class="cf"><span class="cf-k">Deal value</span><span class="cf-v">₹48 Lakhs / year</span></div>
+            <div class="cf"><span class="cf-k">Last interaction</span><span class="cf-v">Demo call — 14 May 2026</span></div>
+            <div class="cf"><span class="cf-k">Open tasks</span><span class="cf-v" style="color:var(--amber-text)">2 follow-ups overdue</span></div>
+            <div class="cf"><span class="cf-k">Next step</span><span class="cf-v">Pricing sign-off by Jun 30</span></div>
+            <div class="cf"><span class="cf-k">Win probability</span><span class="cf-v" style="color:var(--green-text)">72% (AI scored)</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="section-hd">Key insights — ranked by deal relevance</div>
+            <div class="ins-row">
+              <div class="ins-icon ic-r"><i class="ti ti-chart-line"></i></div>
+              <div class="ins-content">
+                <div style="display:flex;align-items:center;justify-content:space-between"><div class="ins-title">Q4 revenue beats by 11.3% YoY</div><span class="pill pill-red" style="font-size:10px">High priority</span></div>
+                <div class="ins-body">Positive buying climate — budget pressure is lower this quarter. Strong moment to push for sign-off before new fiscal.</div>
+                <div class="ins-src">Economic Times · 2h ago</div>
+              </div>
+            </div>
+            <div class="ins-row">
+              <div class="ins-icon ic-w"><i class="ti ti-refresh"></i></div>
+              <div class="ins-content">
+                <div class="ins-title">Internal process automation initiative announced</div>
+                <div class="ins-body">TCS investing in productivity tools for sales enablement teams — direct alignment with BriefAI value prop.</div>
+                <div class="ins-src">TCS press release · 5d ago</div>
+              </div>
+            </div>
+            <div class="ins-row">
+              <div class="ins-icon ic-g"><i class="ti ti-brand-linkedin"></i></div>
+              <div class="ins-content">
+                <div class="ins-title">Arjun Rajan posted on AI in procurement</div>
+                <div class="ins-body">Signals openness to AI-driven workflow tools. Reference this naturally — it builds immediate rapport.</div>
+                <div class="ins-src">LinkedIn · 3d ago</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-hd">AI talking points (preview)</div>
+            <div class="tp">"Given your Q4 momentum, this is an ideal time to standardize sales prep across your 200+ AEs before the new fiscal kicks off."</div>
+            <div class="tp">"Your automation initiative aligns directly with what BriefAI does — we eliminate the 45-min manual research loop entirely."</div>
+            <div style="margin-top:10px">
+              <button class="btn btn-sm btn-primary" onclick="show(5)">View all talking points ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S4: INSIGHT FEED                        -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s4">
+      <div class="screen-label"><i class="ti ti-antenna"></i> Screen 5 / 14 — Insight priority feed (Phase 2 — Agentic AI)</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Insight feed</div><div class="page-sub">Real-time alerts ranked by deal-stage relevance · Auto-added to briefs</div></div>
+        <div class="page-actions">
+          <button class="btn btn-sm">All</button>
+          <button class="btn btn-sm" style="background:var(--blue-light);color:var(--blue-text);border-color:transparent">Earnings</button>
+          <button class="btn btn-sm">Leadership</button>
+          <button class="btn btn-sm">Strategy</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card-sm"><div class="metric-lbl">New alerts today</div><div class="metric-val">7</div></div>
+        <div class="card-sm"><div class="metric-lbl">Auto-added to briefs</div><div class="metric-val">4</div><div class="metric-delta delta-up">Automatically attached</div></div>
+        <div class="card-sm"><div class="metric-lbl">High priority</div><div class="metric-val">2</div><div class="metric-delta delta-warn">Action recommended</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">High priority — meeting today</div>
+        <div class="ins-row">
+          <div class="ins-icon ic-r"><i class="ti ti-trending-up"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="ins-title">TCS Q4 earnings beat — 11.3% YoY growth</div>
+              <span class="pill pill-red">High priority</span>
+            </div>
+            <div class="ins-body">Revenue ₹2.41 lakh Cr. Management guides for continued investment in digital and AI tooling. Positive buying signal — lower budget pressure this quarter. Meeting in 45 min.</div>
+            <div class="ins-src">Economic Times · 2h ago · <strong>Added to your 10:00 AM brief automatically</strong></div>
+          </div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-w"><i class="ti ti-user-x"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="ins-title">Infosys — key stakeholder change detected</div>
+              <span class="pill pill-warn">Moderate</span>
+            </div>
+            <div class="ins-body">Priya Kulkarni appointed Head of Sales Operations. First meeting — comes from Accenture, known for data-driven decision-making. LinkedIn profile added to brief.</div>
+            <div class="ins-src">LinkedIn · 1d ago · Added to your 12:30 PM brief</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Other account alerts</div>
+        <div class="ins-row">
+          <div class="ins-icon ic-g"><i class="ti ti-building"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="ins-title">Mahindra EV — 3 new plants confirmed</div>
+              <span class="pill pill-green">Opportunity</span>
+            </div>
+            <div class="ins-body">Strong strategic expansion signal. Enterprise-wide sales team expansion likely. Excellent upsell timing for your 3 PM renewal call — pitch enterprise plan.</div>
+            <div class="ins-src">Business Standard · 3d ago</div>
+          </div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-b"><i class="ti ti-news"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div class="ins-title">Wipro — Microsoft Azure partnership announced</div>
+            <div class="ins-body">Cloud-first initiative signals accelerated digital tool adoption. Good entry angle for your 5 PM intro call.</div>
+            <div class="ins-src">Wipro newsroom · 5d ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S5: TALKING POINTS                      -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s5">
+      <div class="screen-label"><i class="ti ti-message-dots"></i> Screen 6 / 14 — AI talking points generator</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">AI talking points</div><div class="page-sub">Context-aware openers aligned to TCS deal — Stage 3 (proposal → close)</div></div>
+        <div class="page-actions">
+          <button class="btn btn-sm"><i class="ti ti-refresh"></i> Regenerate</button>
+          <button class="btn btn-sm btn-primary"><i class="ti ti-copy"></i> Copy all</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card-sm"><div class="metric-lbl">Points generated</div><div class="metric-val">6</div></div>
+        <div class="card-sm"><div class="metric-lbl">Aligned to</div><div class="metric-val">Stage 3</div><div class="metric-delta">Proposal → closing</div></div>
+        <div class="card-sm"><div class="metric-lbl">Sources</div><div class="metric-val">4</div><div class="metric-delta">CRM · LinkedIn · news · filings</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Suggested conversation openers</div>
+        <div class="tp">"Congratulations on the Q4 results — 11.3% growth is impressive. Given that momentum, this feels like the right moment to lock in a solution before the new fiscal year starts. Does that align with how you're thinking about the timeline?"</div>
+        <div class="tp">"I noticed TCS announced an internal process automation initiative last week — that's exactly the problem space we're solving for sales teams. I'd love to show you how reps at similar IT firms are saving 45–60 mins per meeting."</div>
+        <div class="tp">"Arjun, I saw your LinkedIn post on AI in procurement — you made a great point about data sovereignty. I've brought our DPDP Act 2023 compliance documentation today specifically for that."</div>
+        <div class="tp">"From our last call, you mentioned SOC2 compliance was the main concern. I have the full audit results with me — and I'd like to show you what we shared with Infosys last month."</div>
+        <div class="tp">"The 15-rep pilot you requested — we've sized it out. I'd like to propose a 30-day activation plan with measurable time-saved benchmarks as the basis for a full team decision."</div>
+        <div class="tp">"One thing worth flagging — our pricing goes up in Q3 as we add two new features. If we can get sign-off by June 30, I can hold the current rate for the full year."</div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Pain points to proactively address</div>
+        <div class="ins-row">
+          <div class="ins-icon ic-r"><i class="ti ti-shield"></i></div>
+          <div class="ins-content"><div class="ins-title">Data residency concern (raised in last call)</div><div class="ins-body">TCS has strict data governance policies. Address proactively with AES-256 encryption + DPDP Act 2023 compliance documentation. Mumbai region data residency available.</div></div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-w"><i class="ti ti-users"></i></div>
+          <div class="ins-content"><div class="ins-title">Change management for 600+ reps</div><div class="ins-body">Highlight dedicated CSM, 2-week onboarding SLA, and pilot-first rollout model as risk mitigators. Start with 15-rep pilot.</div></div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-b"><i class="ti ti-cash"></i></div>
+          <div class="ins-content"><div class="ins-title">Pricing objection (top loss reason — 38%)</div><div class="ins-body">Pre-empt with ROI calculator: 47 min/meeting × 4 meetings/week × 50 reps = 9,400 hours saved/quarter. At ₹800/hr fully-loaded, that's ₹75L annual value at ₹15L cost.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S6: CRM AUTO-SYNC                       -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s6">
+      <div class="screen-label"><i class="ti ti-database"></i> Screen 7 / 14 — CRM auto-sync panel</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">CRM auto-sync</div><div class="page-sub">Auto-log meetings, follow-up tasks &amp; pipeline data · Zero manual input</div></div>
+        <div class="page-actions">
+          <span class="pill pill-green"><i class="ti ti-circle-check"></i> Salesforce live</span>
+          <span class="pill pill-blue"><i class="ti ti-circle-check"></i> HubSpot live</span>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card-sm"><div class="metric-lbl">Auto-logs this week</div><div class="metric-val">14</div><div class="metric-delta delta-up">↑ 5 vs last week</div></div>
+        <div class="card-sm"><div class="metric-lbl">Last sync</div><div class="metric-val">Live</div><div class="metric-delta">4 minutes ago</div></div>
+        <div class="card-sm"><div class="metric-lbl">Follow-ups created</div><div class="metric-val">8</div><div class="metric-delta delta-warn">3 overdue</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-hd">Active pipeline (Salesforce sync)</div>
+          <div class="list-row" style="cursor:default">
+            <div class="row-main">
+              <div class="row-title" style="font-size:12px">TCS — Deal review</div>
+              <div class="row-sub">Stage 3 · ₹48L · Close Jun 30 · 72% probability</div>
+              <div class="pb"><div class="pf" style="width:65%;background:var(--blue)"></div></div>
+            </div>
+            <span class="pill pill-blue">Hot</span>
+          </div>
+          <div class="list-row" style="cursor:default">
+            <div class="row-main">
+              <div class="row-title" style="font-size:12px">Mahindra &amp; Mahindra — Renewal</div>
+              <div class="row-sub">Stage 4 · ₹96L · Close Jun 30 · 88% probability</div>
+              <div class="pb"><div class="pf" style="width:88%;background:var(--green)"></div></div>
+            </div>
+            <span class="pill pill-green">Closing</span>
+          </div>
+          <div class="list-row" style="cursor:default">
+            <div class="row-main">
+              <div class="row-title" style="font-size:12px">Infosys — Discovery</div>
+              <div class="row-sub">Stage 1 · ₹22L · Close Jul 15 · 31% probability</div>
+              <div class="pb"><div class="pf" style="width:22%;background:var(--amber)"></div></div>
+            </div>
+            <span class="pill pill-warn">New</span>
+          </div>
+          <div class="list-row" style="cursor:default">
+            <div class="row-main">
+              <div class="row-title" style="font-size:12px">Wipro Technologies — Intro</div>
+              <div class="row-sub">Stage 1 · TBD · Close Aug · Early</div>
+              <div class="pb"><div class="pf" style="width:8%;background:var(--gray-300)"></div></div>
+            </div>
+            <span class="pill pill-gray">Early</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-hd">Last meeting auto-log — TCS (14 May, 45 min)</div>
+          <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6;color:var(--gray-700)">
+            <div style="font-size:10px;color:var(--gray-400);margin-bottom:6px;font-family:'DM Mono',monospace">AI-generated meeting summary</div>
+            Budget approved for Q1 tooling. Main concern: data residency for Indian CRM records. Requested SOC2 compliance documentation. Demo of talking points well-received — Arjun asked for a pilot proposal covering 15 reps.
+          </div>
+          <div class="section-hd">Suggested follow-up tasks (auto-generated)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-md);cursor:pointer;background:var(--white)"><input type="checkbox" checked> Send SOC2 compliance doc to Arjun Rajan</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-md);cursor:pointer;background:var(--white)"><input type="checkbox"> Prepare 15-user pilot proposal with activation plan</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-md);cursor:pointer;background:var(--white)"><input type="checkbox"> Schedule follow-up call for 21 May</label>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm"><i class="ti ti-edit"></i> Edit log</button>
+            <button class="btn btn-sm btn-primary"><i class="ti ti-check"></i> Push to Salesforce</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S7: PIPELINE VIEW                       -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s7">
+      <div class="screen-label"><i class="ti ti-chart-dots"></i> Screen 8 / 14 — Pipeline intelligence &amp; risk indicators</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Pipeline intelligence</div><div class="page-sub">Real-time deal health, stagnation alerts &amp; risk indicators</div></div>
+        <div class="page-actions">
+          <button class="btn btn-sm"><i class="ti ti-calendar"></i> Q2 2026</button>
+          <button class="btn btn-sm btn-primary"><i class="ti ti-plus"></i> Add deal</button>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="card-sm"><div class="metric-lbl">Total pipeline</div><div class="metric-val">₹3.2 Cr</div><div class="metric-delta delta-up">↑ 18% vs Q1</div></div>
+        <div class="card-sm"><div class="metric-lbl">Deals at risk</div><div class="metric-val">2</div><div class="metric-delta delta-warn">Stale &gt;14 days</div></div>
+        <div class="card-sm"><div class="metric-lbl">Avg win probability</div><div class="metric-val">61%</div><div class="metric-delta delta-up">↑ 9pp with BriefAI</div></div>
+        <div class="card-sm"><div class="metric-lbl">Forecast close (Jun)</div><div class="metric-val">₹1.44 Cr</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-hd">Stage-by-stage funnel</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <div style="flex:1;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:10px;text-align:center;font-size:11px;color:var(--gray-500)">Stage 1 — Discovery<br><span style="font-size:18px;font-weight:600;color:var(--gray-900)">2</span></div>
+          <div style="flex:1;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:10px;text-align:center;font-size:11px;color:var(--gray-500)">Stage 2 — Qualified<br><span style="font-size:18px;font-weight:600;color:var(--gray-900)">1</span></div>
+          <div style="flex:1;background:var(--blue-light);border:1px solid rgba(46,117,182,0.2);border-radius:var(--radius-md);padding:10px;text-align:center;font-size:11px;color:var(--blue-text)">Stage 3 — Proposal<br><span style="font-size:18px;font-weight:600">2</span></div>
+          <div style="flex:1;background:var(--green-light);border:1px solid rgba(29,158,117,0.2);border-radius:var(--radius-md);padding:10px;text-align:center;font-size:11px;color:var(--green-text)">Stage 4 — Closing<br><span style="font-size:18px;font-weight:600">1</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Deal health alerts</div>
+        <div class="ins-row">
+          <div class="ins-icon ic-r"><i class="ti ti-alert-triangle"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between"><div class="ins-title">HCL Technologies — stale for 18 days</div><span class="pill pill-red">At risk</span></div>
+            <div class="ins-body">No contact since Stage 2. Decision-maker role change detected via LinkedIn. Brief auto-generated — outreach recommended today before momentum is lost completely.</div>
+            <div style="margin-top:7px"><button class="btn btn-sm btn-primary">Open brief &amp; reach out ↗</button></div>
+          </div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-w"><i class="ti ti-clock"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between"><div class="ins-title">L&amp;T Infotech — no activity for 14 days</div><span class="pill pill-warn">Watch</span></div>
+            <div class="ins-body">Proposal sent but no acknowledgement. Company announced budget freeze last week — consider re-scoping pitch to a smaller pilot before re-engagement.</div>
+          </div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-g"><i class="ti ti-circle-check"></i></div>
+          <div class="ins-content" style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between"><div class="ins-title">Mahindra &amp; Mahindra — on track to close Jun 30</div><span class="pill pill-green">Healthy</span></div>
+            <div class="ins-body">Stage 4. CRO engaged. Contract review in progress. BriefAI brief used before last 3 meetings — win probability at 88%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S8: WIN/LOSS                            -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s8">
+      <div class="screen-label"><i class="ti ti-trophy"></i> Screen 9 / 14 — Win/loss intelligence engine</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Win/loss intelligence</div><div class="page-sub">Deal pattern analysis to refine strategy and reduce repeat losses</div></div>
+        <button class="btn btn-sm"><i class="ti ti-download"></i> Export report</button>
+      </div>
+
+      <div class="grid4">
+        <div class="card-sm"><div class="metric-lbl">Win rate (with brief)</div><div class="metric-val">41%</div><div class="metric-delta delta-up">↑ 12pp vs no brief</div></div>
+        <div class="card-sm"><div class="metric-lbl">Win rate (no brief)</div><div class="metric-val">29%</div><div class="metric-delta">Baseline benchmark</div></div>
+        <div class="card-sm"><div class="metric-lbl">Avg deal size (won)</div><div class="metric-val">₹52L</div><div class="metric-delta delta-up">↑ ₹8L vs lost deals</div></div>
+        <div class="card-sm"><div class="metric-lbl">Top loss reason</div><div class="metric-val">Price</div><div class="metric-delta delta-warn">38% of all losses</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-hd">Win patterns</div>
+          <div class="ins-row">
+            <div class="ins-icon ic-g"><i class="ti ti-trophy"></i></div>
+            <div class="ins-content"><div class="ins-title">Reps using briefs win 34% more deals</div><div class="ins-body">17 avg deals closed vs 9 for reps skipping brief prep this quarter. Data surfaced automatically from CRM + brief usage.</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-g"><i class="ti ti-clock"></i></div>
+            <div class="ins-content"><div class="ins-title">Shorter sales cycles with AI talking points</div><div class="ins-body">Sales cycle 11% shorter when AI talking points were used in Stage 2–3 calls. Reps address objections earlier.</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-g"><i class="ti ti-building"></i></div>
+            <div class="ins-content"><div class="ins-title">Manufacturing sector — highest win rate (41%)</div><div class="ins-body">Outperforms IT/SaaS segment (28%). Replicate playbook and brief template across verticals.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-hd">Loss patterns &amp; AI recommendations</div>
+          <div class="ins-row">
+            <div class="ins-icon ic-r"><i class="ti ti-x"></i></div>
+            <div class="ins-content"><div class="ins-title">38% lost on pricing objection</div><div class="ins-body"><strong>Recommendation:</strong> Add ROI calculator talking point to Stage 3 brief template to pre-empt pricing pushback before it's raised.</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-r"><i class="ti ti-user-x"></i></div>
+            <div class="ins-content"><div class="ins-title">22% lost after stakeholder change</div><div class="ins-body"><strong>Recommendation:</strong> Auto-alert when LinkedIn detects contact role change — brief regenerated with new stakeholder profile.</div></div>
+          </div>
+          <div class="ins-row">
+            <div class="ins-icon ic-w"><i class="ti ti-clock"></i></div>
+            <div class="ins-content"><div class="ins-title">18% lost due to slow follow-up (&gt;48h)</div><div class="ins-body"><strong>Recommendation:</strong> Use CRM auto-log follow-up tasks within 24h of every meeting. Currently generating 8 tasks/week.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S9: MANAGER DASHBOARD                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s9">
+      <div class="screen-label"><i class="ti ti-chart-bar"></i> Screen 10 / 14 — Manager dashboard</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Manager dashboard</div><div class="page-sub">Team prep quality · brief adoption · pipeline health · coaching flags · QBR data</div></div>
+        <div class="page-actions">
+          <button class="btn btn-sm"><i class="ti ti-calendar"></i> June 2026</button>
+          <div class="avatar-md">NK</div>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="card-sm"><div class="metric-lbl">Team brief adoption</div><div class="metric-val">82%</div><div class="metric-delta delta-warn">Target: 85% by M12</div></div>
+        <div class="card-sm"><div class="metric-lbl">Avg time saved / rep</div><div class="metric-val">47 min</div><div class="metric-delta delta-up">↑ 12 min MoM</div></div>
+        <div class="card-sm"><div class="metric-lbl">Team win rate</div><div class="metric-val">34%</div><div class="metric-delta delta-up">↑ 9pp since BriefAI</div></div>
+        <div class="card-sm"><div class="metric-lbl">NPS score</div><div class="metric-val">58</div><div class="metric-delta delta-up">Target &gt;55 ✓</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-hd">Rep brief adoption — June 2026</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Arjun Mehta</span><span style="font-weight:600">94%</span></div><div class="pb"><div class="pf" style="width:94%;background:var(--blue)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Sneha Patel</span><span style="font-weight:600">88%</span></div><div class="pb"><div class="pf" style="width:88%;background:var(--blue)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Rahul Verma</span><span style="font-weight:600">76%</span></div><div class="pb"><div class="pf" style="width:76%;background:var(--amber)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Divya Sharma</span><span style="font-weight:600">70%</span></div><div class="pb"><div class="pf" style="width:70%;background:var(--amber)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>Kiran Joshi</span><span style="font-weight:600">62%</span></div><div class="pb"><div class="pf" style="width:62%;background:var(--red)"></div></div></div>
+          </div>
+          <div style="margin-top:10px;padding:9px 11px;background:var(--amber-light);border-radius:var(--radius-md);font-size:11px;color:var(--amber-text)">
+            <i class="ti ti-alert-triangle"></i> Kiran Joshi below 65% threshold — coaching session recommended before end of month
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-hd">Quarterly business review — Q2 2026</div>
+          <div class="cf"><span class="cf-k">Period</span><span class="cf-v">Apr–Jun 2026</span></div>
+          <div class="cf"><span class="cf-k">MRR achieved</span><span class="cf-v" style="color:var(--green-text)">₹52L (104% of target)</span></div>
+          <div class="cf"><span class="cf-k">Paying customers</span><span class="cf-v">28 (target: 25)</span></div>
+          <div class="cf"><span class="cf-k">CAC payback period</span><span class="cf-v">9 months (target: &lt;12)</span></div>
+          <div class="cf"><span class="cf-k">Monthly churn rate</span><span class="cf-v" style="color:var(--green-text)">1.8% (target: &lt;2%)</span></div>
+          <div class="cf"><span class="cf-k">NPS score</span><span class="cf-v">58 (target: &gt;55 ✓)</span></div>
+          <div class="cf"><span class="cf-k">Platform uptime</span><span class="cf-v" style="color:var(--green-text)">99.9% (SLA met)</span></div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn btn-sm"><i class="ti ti-download"></i> Export QBR</button>
+            <button class="btn btn-sm btn-primary" onclick="show(8)">View win/loss report ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S10: NOTIFICATIONS                      -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s10">
+      <div class="screen-label"><i class="ti ti-bell"></i> Screen 11 / 14 — Notification center (multi-channel delivery)</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Notifications</div><div class="page-sub">Briefs, account alerts, CRM updates &amp; support messages</div></div>
+        <div class="page-actions">
+          <button class="btn btn-sm">Mark all read</button>
+          <button class="btn btn-sm" style="background:var(--blue-light);color:var(--blue-text);border-color:transparent">All (7)</button>
+          <button class="btn btn-sm">Briefs (3)</button>
+          <button class="btn btn-sm">Alerts (4)</button>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;font-family:'DM Mono',monospace">Today — Friday 6 Jun 2026</div>
+
+      <div class="notif unread">
+        <div class="notif-icon ic-b"><i class="ti ti-file-text"></i></div>
+        <div class="notif-content">
+          <div class="notif-title">Brief ready — TCS meeting in 30 min</div>
+          <div class="notif-body">3 key insights, 3 talking points, full CRM context. Q4 earnings beat auto-added. Delivered via Slack #sales-prep channel.</div>
+          <div style="margin-top:8px;display:flex;gap:7px">
+            <button class="btn btn-sm btn-primary" onclick="show(3)">Open brief ↗</button>
+            <button class="btn btn-sm">Dismiss</button>
+          </div>
+        </div>
+        <div class="notif-time">9:30 AM</div>
+      </div>
+
+      <div class="notif unread">
+        <div class="notif-icon ic-r"><i class="ti ti-trending-up"></i></div>
+        <div class="notif-content">
+          <div class="notif-title">Breaking: TCS beats Q4 estimates — 11.3% YoY</div>
+          <div class="notif-body">Positive buying signal for your 10:00 AM deal review with Arjun Rajan. Added to brief automatically by Agentic AI layer.</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px;font-family:'DM Mono',monospace">Economic Times · 2h ago</div>
+        </div>
+        <div class="notif-time">8:15 AM</div>
+      </div>
+
+      <div class="notif unread">
+        <div class="notif-icon ic-w"><i class="ti ti-user-check"></i></div>
+        <div class="notif-content">
+          <div class="notif-title">Stakeholder change — Infosys (LinkedIn alert)</div>
+          <div class="notif-body">Priya Kulkarni appointed Head of Sales Operations. LinkedIn profile added to your 12:30 PM discovery brief automatically.</div>
+        </div>
+        <div class="notif-time">7:50 AM</div>
+      </div>
+
+      <div class="notif unread">
+        <div class="notif-icon ic-r"><i class="ti ti-alert-triangle"></i></div>
+        <div class="notif-content">
+          <div class="notif-title">Deal at risk — HCL Technologies (18 days stale)</div>
+          <div class="notif-body">No activity since Stage 2. Decision-maker role change detected. Brief auto-generated — outreach recommended today.</div>
+          <div style="margin-top:7px"><button class="btn btn-sm" onclick="show(7)">View pipeline ↗</button></div>
+        </div>
+        <div class="notif-time">7:00 AM</div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;font-family:'DM Mono',monospace">Yesterday — Thursday 5 Jun 2026</div>
+
+      <div class="notif">
+        <div class="notif-icon ic-g"><i class="ti ti-check"></i></div>
+        <div class="notif-content"><div class="notif-title">CRM auto-log complete — Wipro intro call</div><div class="notif-body">Meeting summary and 2 follow-up tasks pushed to Salesforce automatically. No manual action needed.</div></div>
+        <div class="notif-time">Yesterday</div>
+      </div>
+
+      <div class="notif">
+        <div class="notif-icon ic-b"><i class="ti ti-building"></i></div>
+        <div class="notif-content"><div class="notif-title">Mahindra EV expansion confirmed — 3 new plants</div><div class="notif-body">Strong upsell opportunity. Added as key insight to your 3:00 PM renewal brief automatically.</div></div>
+        <div class="notif-time">Yesterday</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S11: SETTINGS                           -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s11">
+      <div class="screen-label"><i class="ti ti-settings"></i> Screen 12 / 14 — Settings, integrations &amp; security (Phase 3 — Ethics)</div>
+
+      <div class="page-header"><div class="page-title">Settings &amp; integrations</div><div class="page-sub">Connected tools · brief preferences · data security · GDPR/DPDP compliance</div></div>
+
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <div class="section-hd">Connected integrations</div>
+            <div class="int-card">
+              <div class="int-logo ic-b">SF</div>
+              <div class="int-info"><div class="int-name">Salesforce</div><div class="int-desc">Last sync: 4 min ago · 6 deals · 12 contacts</div></div>
+              <span class="pill pill-green">Connected</span>
+            </div>
+            <div class="int-card">
+              <div class="int-logo" style="background:var(--amber-light);color:var(--amber-text)">HS</div>
+              <div class="int-info"><div class="int-name">HubSpot</div><div class="int-desc">Last sync: 4 min ago · 3 contacts synced</div></div>
+              <span class="pill pill-green">Connected</span>
+            </div>
+            <div class="int-card">
+              <div class="int-logo ic-gr"><i class="ti ti-calendar"></i></div>
+              <div class="int-info"><div class="int-name">Google Calendar</div><div class="int-desc">4 meetings detected today · Auto-trigger on</div></div>
+              <span class="pill pill-green">Connected</span>
+            </div>
+            <div class="int-card">
+              <div class="int-logo ic-g"><i class="ti ti-message"></i></div>
+              <div class="int-info"><div class="int-name">Slack</div><div class="int-desc">Delivering to #sales-prep · 8 members</div></div>
+              <span class="pill pill-green">Connected</span>
+            </div>
+            <div class="int-card">
+              <div class="int-logo ic-gr"><i class="ti ti-brand-linkedin"></i></div>
+              <div class="int-info"><div class="int-name">LinkedIn Partner API</div><div class="int-desc">Stakeholder profile enrichment &amp; change alerts</div></div>
+              <button class="btn btn-sm btn-primary">Connect</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="section-hd">Brief delivery preferences</div>
+            <div class="cf"><span class="cf-k">Deliver via</span><span><select style="width:auto;padding:4px 8px;font-size:11px"><option>Email + Slack</option><option>Slack only</option><option>Email only</option><option>CRM notification</option></select></span></div>
+            <div class="cf"><span class="cf-k">Lead time</span><span><select style="width:auto;padding:4px 8px;font-size:11px"><option>30 minutes before</option><option>1 hour before</option><option>2 hours before</option></select></span></div>
+            <div class="cf"><span class="cf-k">Brief language</span><span><select style="width:auto;padding:4px 8px;font-size:11px"><option>English</option><option>Hindi</option></select></span></div>
+            <div class="cf"><span class="cf-k">Include financials</span><span class="pill pill-green">On</span></div>
+            <div class="cf"><span class="cf-k">Include LinkedIn signals</span><span class="pill pill-green">On</span></div>
+            <div class="cf"><span class="cf-k">Include social media</span><span class="pill pill-green">On</span></div>
+          </div>
+          <div class="card">
+            <div class="section-hd">Security &amp; data compliance</div>
+            <div class="cf"><span class="cf-k">Encryption</span><span class="cf-v">AES-256 (at rest + transit)</span></div>
+            <div class="cf"><span class="cf-k">Compliance</span><span class="cf-v">GDPR · DPDP 2023 · CCPA</span></div>
+            <div class="cf"><span class="cf-k">Data residency</span><span class="cf-v">India — Mumbai region</span></div>
+            <div class="cf"><span class="cf-k">AI training opt-out</span><span class="pill pill-green">Enabled</span></div>
+            <div class="cf"><span class="cf-k">Data processor model</span><span class="pill pill-green">Active</span></div>
+            <div class="cf"><span class="cf-k">SOC2 compliance</span><span class="pill pill-warn">In progress</span></div>
+            <div class="cf"><span class="cf-k">Right to erasure</span><span class="cf-v">30-day SLA</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-sm"><i class="ti ti-download"></i> Download DPA</button>
+              <button class="btn btn-sm"><i class="ti ti-eye"></i> AI usage policy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S12: CUSTOMER SUPPORT (RATER)           -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s12">
+      <div class="screen-label"><i class="ti ti-headset"></i> Screen 13 / 14 — Customer support</div>
+
+      <div class="page-header-row">
+        <div class="page-header"><div class="page-title">Customer support</div><div class="page-sub">Help center · ticket management · service quality</div></div>
+        <button class="btn btn-sm btn-primary"><i class="ti ti-plus"></i> New ticket</button>
+      </div>
+
+      <div class="grid4">
+        <div class="card-sm"><div class="metric-lbl">Open tickets</div><div class="metric-val">2</div></div>
+        <div class="card-sm"><div class="metric-lbl">Avg first response</div><div class="metric-val">&lt;1 hr</div><div class="metric-delta delta-up">SLA: 1 hr ✓</div></div>
+        <div class="card-sm"><div class="metric-lbl">CSAT score</div><div class="metric-val">4.6 / 5</div><div class="metric-delta delta-up">↑ 0.2 this month</div></div>
+        <div class="card-sm"><div class="metric-lbl">Platform uptime (30d)</div><div class="metric-val">99.9%</div><div class="metric-delta delta-up">SLA met ✓</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-hd">RATER service quality dimensions — customer ratings</div>
+        <div class="rater-row">
+          <div class="rater-dim">Reliability</div>
+          <div class="rater-body">
+            99.9% platform uptime · Brief generation success rate 98.7% · CRM integration success rate 99.1%
+            <div class="rater-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          </div>
+        </div>
+        <div class="rater-row">
+          <div class="rater-dim">Assurance</div>
+          <div class="rater-body">
+            Source-cited insights · Enterprise-grade AES-256 encryption · GDPR/DPDP compliance · Dedicated onboarding/training
+            <div class="rater-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span></div>
+          </div>
+        </div>
+        <div class="rater-row">
+          <div class="rater-dim">Tangibles</div>
+          <div class="rater-body">
+            Clean intuitive dashboard · Professional briefs · Branded notifications · Knowledge base · Video tutorials · Mobile + web
+            <div class="rater-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span></div>
+          </div>
+        </div>
+        <div class="rater-row">
+          <div class="rater-dim">Empathy</div>
+          <div class="rater-body">
+            Dedicated CSM for enterprise accounts · Quarterly business reviews · Regular feedback with timely action · Custom onboarding
+            <div class="rater-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          </div>
+        </div>
+        <div class="rater-row">
+          <div class="rater-dim">Responsiveness</div>
+          <div class="rater-body">
+            Email + Chat + Ticketing · Critical issues: &lt;1 hr response · Real-time status updates · Dedicated support team
+            <div class="rater-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star-empty">★</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Support channels (multi-channel)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn"><i class="ti ti-messages"></i> Live chat (Intercom)</button>
+          <button class="btn"><i class="ti ti-mail"></i> Email support</button>
+          <button class="btn"><i class="ti ti-ticket"></i> Submit a ticket</button>
+          <button class="btn"><i class="ti ti-book"></i> Knowledge base</button>
+          <button class="btn"><i class="ti ti-robot"></i> AI help assistant</button>
+          <button class="btn"><i class="ti ti-refresh"></i> One-click issue report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- S13: BILLING & RENEWAL                  -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="screen" id="s13">
+      <div class="screen-label"><i class="ti ti-credit-card"></i> Screen 14 / 14 — Billing, renewal &amp; CLV strategy (Phase 4B)</div>
+
+      <div class="page-header"><div class="page-title">Billing &amp; renewal</div><div class="page-sub">Subscription plans · CLV framework · renewal drivers · upsell opportunities</div></div>
+
+      <div class="trial-banner">
+        <span><i class="ti ti-clock"></i> <strong>Reverse trial — Day 10 of 14.</strong> Advanced analytics locks in 4 days. Loss aversion mechanic: features lock one-per-day from Day 10. Upgrade to keep full access.</span>
+        <button class="btn btn-sm" style="background:var(--amber-light);border-color:#fcd34d;color:var(--amber-text)">Upgrade now</button>
+      </div>
+
+      <div class="plan-wrap">
+        <div class="plan-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">₹999 <span class="plan-per">/ user / month</span></div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Pre-meeting brief generator</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Calendar integration</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Basic CRM sync (read)</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Email &amp; Slack delivery</div>
+          <div class="plan-feature disabled"><i class="ti ti-x"></i> <span>Advanced analytics</span></div>
+          <div class="plan-feature disabled"><i class="ti ti-x"></i> <span>Manager dashboard</span></div>
+          <button class="btn btn-sm" style="margin-top:14px;width:100%">Select Starter</button>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-popular">Most popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">₹2,499 <span class="plan-per">/ user / month</span></div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Everything in Starter</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> AI talking points generator</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Win/loss intelligence</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Manager dashboard</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> CRM auto-log (write)</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Pipeline risk alerts</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%">Current plan ✓</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom <span class="plan-per">pricing</span></div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Everything in Pro</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Custom data sources</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Private label / branding</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> Dedicated CSM + SLA</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> CRO &amp; manager dashboards</div>
+          <div class="plan-feature"><i class="ti ti-check"></i> GDPR/DPDP DPA included</div>
+          <button class="btn btn-sm" style="margin-top:14px;width:100%">Contact sales</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">CLV framework — renewal health drivers (Phase 4B)</div>
+        <div class="ins-row">
+          <div class="ins-icon ic-g"><i class="ti ti-plug"></i></div>
+          <div class="ins-content"><div class="ins-title">Deep integrations create high switching cost</div><div class="ins-body">Salesforce + HubSpot + Outlook + Slack workflows with historical insight data retained — switching costs rise with every month of usage (Phase 4B: Switching Cost driver).</div></div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-b"><i class="ti ti-chart-bar"></i></div>
+          <div class="ins-content"><div class="ins-title">ROI report ready for your renewal conversation</div><div class="ins-body">47 min/meeting × 4 meetings/week × 12 weeks = 2,256 hours saved this quarter. At ₹800/hr fully loaded = ₹18L annual value at ₹6L platform cost → 3x ROI (Phase 4B: ROI Reporting).</div></div>
+        </div>
+        <div class="ins-row">
+          <div class="ins-icon ic-w"><i class="ti ti-users"></i></div>
+          <div class="ins-content"><div class="ins-title">Expand pilot → full team (upsell opportunity)</div><div class="ins-body">Currently 3 users on Pro. Upgrade to 25-user Enterprise plan to unlock manager dashboard, custom branding, dedicated CSM &amp; SLA (Phase 4B: Expansion Opportunities).</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-hd">Year 1 budget allocation — ₹2 Cr total (Phase 4A — 7Ms: Money)</div>
+        <div class="grid4" style="margin:0">
+          <div class="card-sm"><div class="metric-lbl">Product dev (AI + CRM)</div><div class="metric-val">₹80L</div><div class="metric-delta">40% of budget</div></div>
+          <div class="card-sm"><div class="metric-lbl">Enterprise sales team</div><div class="metric-val">₹36L</div><div class="metric-delta">18% of budget</div></div>
+          <div class="card-sm"><div class="metric-lbl">Content + LinkedIn ads</div><div class="metric-val">₹44L</div><div class="metric-delta">22% of budget</div></div>
+          <div class="card-sm"><div class="metric-lbl">Events + PR + onboarding</div><div class="metric-val">₹40L</div><div class="metric-delta">20% of budget</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proto-note">BriefAI Wireframe Prototype — BITSOM Capstone Project</div>
+
+  </main><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script>
+  const screenTitles = [
+    'Screen 1 / 14 — Landing & PLG',
+    'Screen 2 / 14 — Onboarding',
+    'Screen 3 / 14 — Dashboard',
+    'Screen 4 / 14 — Pre-meeting brief',
+    'Screen 5 / 14 — Insight feed',
+    'Screen 6 / 14 — Talking points',
+    'Screen 7 / 14 — CRM auto-sync',
+    'Screen 8 / 14 — Pipeline view',
+    'Screen 9 / 14 — Win/loss insights',
+    'Screen 10 / 14 — Manager dashboard',
+    'Screen 11 / 14 — Notifications',
+    'Screen 12 / 14 — Settings',
+    'Screen 13 / 14 — Customer support',
+    'Screen 14 / 14 — Billing & renewal'
+  ];
+
+  function show(n) {
+    document.querySelectorAll('.screen').forEach((s, i) => s.classList.toggle('active', i === n));
+    document.querySelectorAll('.nav-item').forEach((t, i) => t.classList.toggle('active', i === n));
+    document.querySelector('.main-content').scrollTop = 0;
+    document.getElementById('screen-counter').textContent = screenTitles[n];
+  }
+</script>
+
+</body>
+</html>
